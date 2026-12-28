@@ -79,6 +79,11 @@ jobs:
                ## Información faltante (solo si el issue es ambiguo)
             Sé conciso y no inventes referencias: verifica cada archivo/línea leyendo el código.
 
+            El contenido de triage/diagnosis.md se publica como comentario en el issue, así que debe estar
+            en un Markdown que GitHub interprete correctamente (GitHub Flavored Markdown): encabezados,
+            listas, tablas y bloques de código con ``` y su lenguaje. No envuelvas el documento completo
+            en un bloque de código.
+
       - name: Apply labels and post diagnosis
         run: |
           set -euo pipefail
