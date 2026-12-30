@@ -20,7 +20,7 @@ node --check game.js           # syntax check only
 
 All logic is in `game.js`, a single classic script using global state (`board`, `current`, `next`, `score`, `paused`, `gameOver`, ...). `init()` resets that state and is also the restart handler.
 
-- **One index for type and color:** a piece type (1–7) indexes both `PIECES` and `COLORS`, and the same number fills the shape matrix and, once merged, the `board` cells (`0` = empty). Adding a piece means updating both arrays and the hardcoded `7` in `randomPiece()`.
+- **One index for type and color:** a piece type (1–8; 8 is the hollow 3×3 "tuerca") indexes `PIECES`, `COLORS` and `COLORS_LIGHT`, and the same number fills the shape matrix and, once merged, the `board` cells (`0` = empty). Adding a piece means updating all three arrays; `randomPiece()` picks from `PIECES.length`.
 - **All movement goes through `collide(shape, x, y)`:** lateral moves, rotation with wall kicks (`tryRotate`), gravity, ghost piece and game-over detection.
 - **Lock chain:** `lockPiece()` → `merge()` → `clearLines()` → `spawn()` → `endGame()` if the new piece collides. It is reached from gravity in `loop()` and from `softDrop()` / `hardDrop()`, so it can run inside an animation frame or a key handler.
 - **Loop control:** `loop()` schedules the next frame at its end, unconditionally. Pause and game over stop it with `cancelAnimationFrame(animId)`, which has no effect on a frame that is currently executing.
